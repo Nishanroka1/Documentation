@@ -1,0 +1,1171 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BooseApp</name>
+    </assembly>
+    <members>
+        <member name="T:BooseApp.CanvasException">
+            <summary>
+            it helps to catch the exception for handling canvas-related errors.
+            </summary>
+        </member>
+        <member name="T:BooseApp.AppCanvas">
+            <summary>
+            This class is to implement the ICanvas interface.
+            It acts as the primary canvas for drawing shapes, lines, and text in the application.
+            </summary>
+        </member>
+        <member name="M:BooseApp.AppCanvas.#ctor">
+             <summary>
+            The method is used to initializes the canvas with default settings.
+             </summary>
+        </member>
+        <member name="P:BooseApp.AppCanvas.Xpos">
+            <summary>
+            Gets and sets the current x-coordinate of the pen.
+            </summary>
+        </member>
+        <member name="P:BooseApp.AppCanvas.Ypos">
+            <summary>
+            Gets and sets the current y-coordinate of the pen.
+            </summary>
+        </member>
+        <member name="P:BooseApp.AppCanvas.PenColour">
+            <summary>
+            Gets and sets the color of the pen.
+            </summary>
+        </member>
+        <member name="M:BooseApp.AppCanvas.Circle(System.Int32,System.Boolean)">
+            <summary>
+            adding the circle logic by passing the int patameters
+            and filled is use to fill the color in the circle
+            </summary>
+            <param name="radius"></param>
+            <param name="filled"></param>
+            <exception cref="T:BooseApp.CanvasException"></exception>
+        </member>
+        <member name="M:BooseApp.AppCanvas.Clear">
+            <summary>
+            It clears the entire canvas and resetting it to a blank state.
+            </summary>
+        </member>
+        <member name="M:BooseApp.AppCanvas.DrawTo(System.Int32,System.Int32)">
+            <summary>
+            adding the Drawto method from Boose to excute the line with the parameter toX and toY
+            </summary>
+            <param name="toX"></param>
+            <param name="toY"></param>
+            <exception cref="T:BooseApp.CanvasException"></exception>
+        </member>
+        <member name="M:BooseApp.AppCanvas.getBitmap">
+            <summary>
+            Returns the current bitmap representing the canvas.
+            </summary>
+        </member>
+        <member name="M:BooseApp.AppCanvas.MoveTo(System.Int32,System.Int32)">
+            <summary>
+            Moves the pen to a specified position without drawing.
+            </summary>
+            <param name="x">New x-coordinate.</param>
+            <param name="y">New y-coordinate.</param>
+        </member>
+        <member name="M:BooseApp.AppCanvas.Rect(System.Int32,System.Int32,System.Boolean)">
+            <summary>
+            It draws the rectangle at the pen current position.
+            Width, height, and fill status are passed as parameters.
+            </summary>
+            <param name="width"></param>
+            <param name="height"></param>
+            <param name="filled"></param>
+            <exception cref="T:BooseApp.CanvasException"></exception>
+        </member>
+        <member name="M:BooseApp.AppCanvas.Reset">
+            <summary>
+            It resets the pen position to the origin (0,0).
+            </summary>
+        </member>
+        <member name="M:BooseApp.AppCanvas.Set(System.Int32,System.Int32)">
+            <summary>
+            It sets the canvas size and resets the pen positionand the co-ordinates of X and Y.
+            </summary>
+            <param name="xsize"></param>
+            <param name="ysize"></param>
+        </member>
+        <member name="M:BooseApp.AppCanvas.SetColour(System.Int32,System.Int32,System.Int32)">
+            <summary>
+            Changes the pen color based on RGB values.
+            </summary>
+            <param name="red"></param>
+            <param name="green"></param>
+            <param name="blue"></param>
+            <exception cref="T:BooseApp.CanvasException"></exception>
+        </member>
+        <member name="M:BooseApp.AppCanvas.Tri(System.Int32,System.Int32)">
+            <summary>
+            Draws a triangle at the pen's current position.
+            </summary>
+            <param name="width"></param>
+            <param name="height"></param>
+            <exception cref="T:BooseApp.CanvasException"></exception>
+        </member>
+        <member name="M:BooseApp.AppCanvas.WriteText(System.String)">
+            <summary>
+            it writes the text in the given fonts and penColour
+            </summary>
+            <param name="text"></param>
+            <exception cref="T:BooseApp.CanvasException"></exception>
+        </member>
+        <member name="T:BooseApp.BooseAppArray">
+            <summary>
+            Represents an array structure used within the BOOSE application
+            to store and manipulate integer or real (double) values.
+            </summary>
+            <remarks>
+            This class extends <see cref="T:BOOSE.Evaluation"/> and is used to support
+            array declarations, indexing, and value assignment within the
+            BOOSE command language.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppArray.elementType">
+            <summary>
+            Stores the element type of the array ("int" or "real").
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppArray.rows">
+            <summary>
+            Number of rows in the array.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppArray.cols">
+            <summary>
+            Number of columns in the array.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppArray.intArray">
+            <summary>
+            Internal storage for integer arrays.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppArray.realArray">
+            <summary>
+            Internal storage for real (double) arrays.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppArray.ElementType">
+            <summary>
+            Gets the element type of the array.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppArray.Rows">
+            <summary>
+            Gets the number of rows in the array.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppArray.Cols">
+            <summary>
+            Gets the number of columns in the array.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppArray.Compile">
+            <summary>
+            Compiles the array declaration by parsing parameters,
+            allocating memory, and registering the array as a variable
+            within the current <see cref="T:BOOSE.StoredProgram"/>.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the array declaration is invalid or incomplete.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppArray.Execute">
+            <summary>
+            Executes the array command.
+            </summary>
+            <remarks>
+            Array execution does not perform any runtime action,
+            as allocation is handled during compilation.
+            </remarks>
+        </member>
+        <member name="M:BooseApp.BooseAppArray.SetCell(System.Int32,System.Int32,System.String)">
+            <summary>
+            Sets the value of a specific array cell.
+            </summary>
+            <param name="row">The row index of the cell.</param>
+            <param name="col">The column index of the cell.</param>
+            <param name="valueExpression">
+            The expression used to calculate the value to store.
+            </param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown if the array is not initialised or indices are invalid.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppArray.GetCell(System.Int32,System.Int32)">
+            <summary>
+            Retrieves the value stored in a specific array cell.
+            </summary>
+            <param name="row">The row index of the cell.</param>
+            <param name="col">The column index of the cell.</param>
+            <returns>
+            The value stored in the cell as a string.
+            </returns>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown if the array is not initialised or indices are invalid.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppArray.ValidateIndex(System.Int32,System.Int32)">
+            <summary>
+            Validates that the specified row and column indices
+            fall within the bounds of the array.
+            </summary>
+            <param name="row">Row index to validate.</param>
+            <param name="col">Column index to validate.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when an index is outside the valid range.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppBool">
+            <summary>
+            Represents a boolean variable within the BOOSE application.
+            </summary>
+            <remarks>
+            This class extends <see cref="T:BOOSE.Evaluation"/> and supports boolean
+            variable declaration, compilation, and execution within a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </remarks>
+        </member>
+        <member name="P:BooseApp.BooseAppBool.BoolValue">
+            <summary>
+            Gets or sets the current boolean value.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppBool.Compile">
+            <summary>
+            Compiles the boolean declaration by parsing the variable name
+            and optional assignment expression.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the boolean is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/> or parameters are missing.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppBool.Execute">
+            <summary>
+            Evaluates the boolean expression and assigns the resulting value
+            to the variable at runtime.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the boolean has not been initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppCircle">
+            <summary>
+            Represents a command that draws a circle on the application canvas.
+            </summary>
+            <remarks>
+            This command accepts a single parameter representing the radius
+            of the circle and uses the associated <see cref="T:BooseApp.AppCanvas"/>
+            to perform the drawing operation.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppCircle._canvas">
+            <summary>
+            Reference to the application canvas used for drawing.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppCircle.#ctor(BooseApp.AppCanvas)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppCircle"/> class.
+            </summary>
+            <param name="c">
+            The canvas on which the circle will be drawn.
+            </param>
+        </member>
+        <member name="M:BooseApp.BooseAppCircle.Execute">
+            <summary>
+            Executes the circle command by evaluating the radius parameter
+            and drawing the circle on the canvas.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not associated with a
+            <see cref="T:BOOSE.StoredProgram"/> or when the parameter is missing.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppCommandFactory">
+            <summary>
+            Factory for BOOSE commands, mapped to our custom implementations (MyIf, MyWhile, etc).
+            Also cleans input command names to avoid invisible BOM issues (e.g. "﻿if").
+            </summary>
+        </member>
+        <member name="T:BooseApp.BooseAppDrawTo">
+            <summary>
+            Represents a command that draws a line from the current canvas
+            position to a specified coordinate.
+            </summary>
+            <remarks>
+            This command requires two parameters representing the X and Y
+            coordinates and uses the associated <see cref="T:BooseApp.AppCanvas"/>
+            to perform the drawing operation.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppDrawTo._canvas">
+            <summary>
+            Reference to the application canvas used for drawing operations.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppDrawTo.#ctor(BooseApp.AppCanvas)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppDrawTo"/> class.
+            </summary>
+            <param name="c">
+            The canvas on which the line will be drawn.
+            </param>
+        </member>
+        <member name="M:BooseApp.BooseAppDrawTo.Execute">
+            <summary>
+            Executes the DrawTo command by evaluating the provided
+            X and Y coordinates and drawing a line to that position.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/> or when the parameters are invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppElse">
+            <summary>
+            Represents an internal class used within the assembly.{
+            </summary>
+            <remarks>
+            This class is not intended for public use and is accessible only within the current
+            assembly.
+            </remarks>
+        </member>
+        <member name="M:BooseApp.BooseAppElse.Compile">
+            <summary>
+            Compiles the else command by linking it to a corresponding
+            <c>if</c> compound command within the stored program.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/> or when no matching <c>if</c>
+            command is found.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppElse.Execute">
+            <summary>
+            Executes the else command by updating the program counter
+            to skip to the end of the corresponding conditional block.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppEnd">
+            <summary>
+            Represents an <c>end</c> command used to terminate compound
+            control structures such as <c>if</c>, <c>while</c>, and <c>for</c>.
+            </summary>
+            <remarks>
+            This command works in conjunction with other compound commands
+            to correctly manage program flow and block termination within
+            a <see cref="T:BOOSE.StoredProgram"/>.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppEnd.endType">
+            <summary>
+            Stores the type of block being ended (e.g. if, while, for).
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppEnd.Compile">
+            <summary>
+            Compiles the end command by validating and matching it with
+            a corresponding opening compound command.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/> or when the end type does not
+            match the currently open block.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppEnd.Execute">
+            <summary>
+            Executes the end command by controlling program flow
+            based on the type of compound command being closed.
+            </summary>
+            <remarks>
+            For conditional blocks, execution continues normally.
+            For loops, execution may jump back to the start of the loop.
+            </remarks>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppFor">
+            <summary>
+            Represents a <c>for</c> loop command used to repeatedly execute
+            a block of commands over a specified numeric range.
+            </summary>
+            <remarks>
+            This command supports initialization, condition checking,
+            step-based iteration, and integration with the BOOSE
+            <see cref="T:BOOSE.StoredProgram"/> execution model.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.ForRegex">
+            <summary>
+            Regular expression used to parse flexible <c>for</c> loop syntax.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.lcvName">
+            <summary>
+            Name of the loop control variable.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.fromExp">
+            <summary>
+            Expression defining the starting value.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.toExp">
+            <summary>
+            Expression defining the terminating value.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.stepExp">
+            <summary>
+            Expression defining the step increment.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.initialised">
+            <summary>
+            Indicates whether the loop has been initialised.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.current">
+            <summary>
+            Current value of the loop control variable.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.to">
+            <summary>
+            Final value of the loop range.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppFor.step">
+            <summary>
+            Step increment value.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppFor.LcvName">
+            <summary>
+            Gets the name of the loop control variable.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppFor.Current">
+            <summary>
+            Gets the current loop counter value.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppFor.To">
+            <summary>
+            Gets the terminating value of the loop.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppFor.Step">
+            <summary>
+            Gets the step increment value.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppFor.Compile">
+            <summary>
+            Compiles the <c>for</c> command by parsing its signature
+            and registering it with the <see cref="T:BOOSE.StoredProgram"/>.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppFor.Execute">
+            <summary>
+            Executes the <c>for</c> loop by evaluating its range,
+            updating the loop control variable, and determining
+            whether the loop body should run.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppFor.Advance(BOOSE.StoredProgram)">
+            <summary>
+            Advances the loop to the next iteration.
+            </summary>
+            <param name="program">
+            The stored program used to update the loop control variable.
+            </param>
+            <returns>
+            <c>true</c> if the loop should continue executing;
+            otherwise, <c>false</c>.
+            </returns>
+        </member>
+        <member name="M:BooseApp.BooseAppFor.ParseSignature(System.String)">
+            <summary>
+            Parses the <c>for</c> loop signature to extract the loop
+            control variable, range, and step expressions.
+            </summary>
+            <param name="sig">
+            The raw signature string supplied with the command.
+            </param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the <c>for</c> syntax is invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppIf">
+            <summary>
+            Represents an <c>if</c> conditional command used to control
+            program flow based on a boolean expression.
+            </summary>
+            <remarks>
+            This command evaluates a boolean condition and executes the
+            associated block only when the condition evaluates to true.
+            </remarks>
+        </member>
+        <member name="M:BooseApp.BooseAppIf.Compile">
+            <summary>
+            Compiles the <c>if</c> command by storing its condition
+            and registering it within the <see cref="T:BOOSE.StoredProgram"/>.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppIf.Execute">
+            <summary>
+            Executes the <c>if</c> command by evaluating the condition
+            and controlling program flow based on the result.
+            </summary>
+            <remarks>
+            If the condition evaluates to <c>false</c>, execution jumps
+            to the end of the associated conditional block.
+            </remarks>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppInt">
+            <summary>
+            Represents an integer variable declaration and evaluation command
+            within the BOOSE language.
+            </summary>
+            <remarks>
+            This class supports integer variable declaration, initialisation,
+            expression evaluation, and multiple variable declarations in a
+            single statement.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppInt.extraDeclared">
+            <summary>
+            Stores any additional variable names declared in a single
+            integer declaration statement.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.#ctor">
+            <summary>
+            Initialises a new instance of the <see cref="T:BooseApp.BooseAppInt"/> class.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.#ctor(System.String,System.Int32)">
+            <summary>
+            Initialises a new integer variable with a specified name
+            and integer value.
+            </summary>
+            <param name="name">The variable name.</param>
+            <param name="initialValue">The initial integer value.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.#ctor(System.String,System.String)">
+            <summary>
+            Initialises a new integer variable with a specified name
+            and string-based initial value.
+            </summary>
+            <param name="name">The variable name.</param>
+            <param name="initialValue">The initial value as a string.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.Compile">
+            <summary>
+            Compiles the integer declaration by parsing variable names
+            and registering them with the <see cref="T:BOOSE.StoredProgram"/>.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/> or when no variable name is provided.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.Execute">
+            <summary>
+            Executes the integer command by evaluating the associated
+            expression and updating the variable value at runtime.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialised with a
+            <see cref="T:BOOSE.StoredProgram"/>.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.ParseAndDeclare(System.String)">
+            <summary>
+            Parses a declaration string and extracts variable names
+            and initial expressions.
+            </summary>
+            <param name="text">The raw declaration text.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when no valid variable name is provided.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.ParseToInt(System.String)">
+            <summary>
+            Converts a string representation into an integer value.
+            </summary>
+            <param name="raw">The raw input string.</param>
+            <returns>
+            An integer parsed from the string, or zero if parsing fails.
+            </returns>
+        </member>
+        <member name="M:BooseApp.BooseAppInt.NormaliseName(System.String)">
+            <summary>
+            Normalises a variable name by trimming whitespace and
+            extracting the final identifier token.
+            </summary>
+            <param name="raw">The raw variable name.</param>
+            <returns>A cleaned variable name.</returns>
+        </member>
+        <member name="T:BooseApp.BooseAppMoveTo">
+            <summary>
+            Represents a BOOSE command that moves the drawing cursor
+            to a specified X and Y coordinate on the application canvas.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppMoveTo._canvas">
+            <summary>
+            Reference to the application canvas used for drawing operations.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppMoveTo.#ctor(BooseApp.AppCanvas)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppMoveTo"/> class
+            with the specified application canvas.
+            </summary>
+            <param name="c">The canvas on which the MoveTo command will operate.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppMoveTo.Execute">
+            <summary>
+            Executes the MoveTo command by evaluating two parameters
+            and moving the canvas cursor to the specified coordinates.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command has not been initialized with a StoredProgram
+            or when the parameter count is invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppPeek">
+            <summary>
+            Represents a BOOSE command that reads (peeks) a value from a specified
+            row and column of an application array and assigns it to a target variable.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPeek.targetVar">
+            <summary>
+            The name of the target variable that will receive the peeked value.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPeek.arrayName">
+            <summary>
+            The name of the source array from which the value will be read.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPeek.rowExp">
+            <summary>
+            Expression representing the row index in the array.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPeek.colExp">
+            <summary>
+            Expression representing the column index in the array.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppPeek.CheckParameters(System.String[])">
+            <summary>
+            Checks the parameters passed to the command.
+            This implementation is intentionally minimal, as full validation
+            is performed during parsing.
+            </summary>
+            <param name="parameters">The parameters supplied to the command.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppPeek.Compile">
+            <summary>
+            Compiles the command and parses the parameter list to extract
+            the target variable, array name, and index expressions.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppPeek.Execute">
+            <summary>
+            Executes the Peek command by retrieving a value from the specified
+            array cell and assigning it to the target variable.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialized with a StoredProgram,
+            when the array does not exist, or when invalid parameters are supplied.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppPeek.Parse(System.String)">
+            <summary>
+            Parses the parameter list to determine the target variable,
+            source array name, and row/column expressions.
+            </summary>
+            <param name="paramList">The raw parameter list string.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the parameter syntax is invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppPenColour">
+            <summary>
+            Represents a BOOSE command that sets the pen colour used by the application canvas.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPenColour._canvas">
+            <summary>
+            Reference to the application canvas whose pen colour will be updated.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppPenColour.#ctor(BooseApp.AppCanvas)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppPenColour"/> class
+            with the specified application canvas.
+            </summary>
+            <param name="c">The canvas on which the pen colour will be set.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppPenColour.Execute">
+            <summary>
+            Executes the PenColour command by evaluating three parameters
+            and setting the canvas pen colour using RGB values.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command has not been initialized with a StoredProgram
+            or when the required parameters are missing or invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppPoke">
+            <summary>
+            Represents a BOOSE command that writes (pokes) a value into a specified
+            row and column of an application array.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPoke.arrayName">
+            <summary>
+            The name of the target array to be modified.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPoke.rowExp">
+            <summary>
+            Expression representing the row index in the array.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPoke.colExp">
+            <summary>
+            Expression representing the column index in the array.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppPoke.valueExp">
+            <summary>
+            Expression representing the value to be written to the array cell.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppPoke.CheckParameters(System.String[])">
+            <summary>
+            Checks the parameters passed to the command.
+            This implementation is intentionally minimal, as full validation
+            is performed during parsing.
+            </summary>
+            <param name="parameters">The parameters supplied to the command.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppPoke.Compile">
+            <summary>
+            Compiles the command and parses the parameter list to extract
+            the array name, index expressions, and value expression.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppPoke.Execute">
+            <summary>
+            Executes the Poke command by writing a value into the specified
+            array cell.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialized with a StoredProgram
+            or when the specified variable is not an array.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppPoke.Parse(System.String)">
+            <summary>
+            Parses the parameter list to determine the array name,
+            row and column expressions, and the value expression.
+            </summary>
+            <param name="paramList">The raw parameter list string.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the parameter syntax is invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppReal">
+            <summary>
+            Represents an internal implementation detail and is not intended for direct use in application code.
+            </summary>
+            <remarks>
+            This class is for internal use only and may change or be removed without notice.
+            Application code should not depend on this type.
+            </remarks>
+        </member>
+        <member name="F:BooseApp.BooseAppReal.extraDeclared">
+            <summary>
+            Stores additional variable names declared in a single Real statement.
+            </summary>
+        </member>
+        <member name="P:BooseApp.BooseAppReal.Value">
+            <summary>
+            Gets or sets the floating-point value of the variable.
+            This property hides the base <see cref="P:BOOSE.Evaluation.Value"/> property.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.#ctor">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppReal"/> class.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.#ctor(System.String,System.Double)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppReal"/> class
+            with the specified variable name and initial value.
+            </summary>
+            <param name="name">The variable name.</param>
+            <param name="initialValue">The initial numeric value.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppReal"/> class
+            with the specified variable name and initial value expression.
+            </summary>
+            <param name="name">The variable name.</param>
+            <param name="initialValue">A string representing the initial value.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.Compile">
+            <summary>
+            Compiles the Real command by parsing declarations and expressions
+            and registering variables with the stored program if required.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialized with a StoredProgram
+            or when no variable name is supplied.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.Execute">
+            <summary>
+            Executes the Real command by evaluating the assigned expression
+            and updating the variable value in the stored program.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command is not initialized with a StoredProgram.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.ParseAndDeclare(System.String)">
+            <summary>
+            Parses a declaration string to determine variable names and
+            optional assignment expressions.
+            </summary>
+            <param name="text">The declaration text to parse.</param>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when no valid variable name is provided.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.ParseToDouble(System.String)">
+            <summary>
+            Attempts to parse a string into a double-precision floating-point value.
+            </summary>
+            <param name="raw">The raw string value.</param>
+            <returns>
+            A parsed <see cref="T:System.Double"/> value if successful; otherwise, 0.0.
+            </returns>
+        </member>
+        <member name="M:BooseApp.BooseAppReal.NormaliseName(System.String)">
+            <summary>
+            Normalizes a variable name by trimming whitespace and
+            extracting the final identifier token.
+            </summary>
+            <param name="raw">The raw variable name string.</param>
+            <returns>The normalized variable name.</returns>
+        </member>
+        <member name="T:BooseApp.BooseAppRect">
+            <summary>
+            Represents a BOOSE command that draws a rectangle on the application canvas
+            using the specified width and height.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppRect._canvas">
+            <summary>
+            Reference to the application canvas used for drawing operations.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppRect.#ctor(BooseApp.AppCanvas)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppRect"/> class
+            with the specified application canvas.
+            </summary>
+            <param name="c">The canvas on which the rectangle will be drawn.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppRect.Execute">
+            <summary>
+            Executes the Rect command by evaluating two parameters
+            and drawing a rectangle with the specified dimensions.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command has not been initialized with a StoredProgram
+            or when the required parameters are missing or invalid.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppWhile">
+            <summary>
+            Represents a BOOSE compound command that implements a WHILE loop.
+            </summary>
+            <remarks>
+            This command repeatedly executes the enclosed block of commands
+            while the specified boolean expression evaluates to true.
+            </remarks>
+        </member>
+        <member name="M:BooseApp.BooseAppWhile.Compile">
+            <summary>
+            Compiles the While command by registering the loop condition,
+            setting the loop type, and pushing it onto the program stack.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command has not been initialized with a StoredProgram.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseAppWhile.Execute">
+            <summary>
+            Executes the While command by evaluating the loop condition
+            and determining whether execution should continue or exit the loop.
+            </summary>
+            <exception cref="T:BOOSE.CommandException">
+            Thrown when the command has not been initialized with a StoredProgram.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseAppWrite">
+            <summary>
+            Application-specific implementation of the <see cref="T:BOOSE.Write"/> command.
+            When executed, this command writes the evaluated expression text to the provided canvas.
+            </summary>
+        </member>
+        <member name="F:BooseApp.BooseAppWrite.canvas">
+            <summary>
+            The canvas used to render text for this command.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseAppWrite.#ctor(BooseApp.AppCanvas)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseAppWrite"/> class.
+            </summary>
+            <param name="c">The <see cref="!:PanelCanvas"/> used to draw the output text.</param>
+        </member>
+        <member name="M:BooseApp.BooseAppWrite.Execute">
+            <summary>
+            Executes the write command. Calls the base implementation to evaluate the expression
+            and then writes the resulting text to the canvas.
+            </summary>
+        </member>
+        <member name="T:BooseApp.BooseEvaluation">
+            <summary>
+            Provides helper methods for evaluating integer, double, boolean,
+            and string expressions within a BOOSE <see cref="T:BOOSE.StoredProgram"/>.
+            </summary>
+            <remarks>
+            This class contains lightweight expression parsers used by BOOSE
+            commands to evaluate arithmetic, logical, and string expressions
+            without relying on external libraries.
+            </remarks>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.Int(BOOSE.StoredProgram,System.String)">
+            <summary>
+            Evaluates an expression and returns its integer value.
+            </summary>
+            <param name="program">The stored program containing variables.</param>
+            <param name="expression">The expression to evaluate.</param>
+            <returns>The evaluated integer value.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="program"/> is null.
+            </exception>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.Double(BOOSE.StoredProgram,System.String)">
+            <summary>
+            Evaluates an expression and returns its double-precision value.
+            </summary>
+            <param name="program">The stored program containing variables.</param>
+            <param name="expression">The expression to evaluate.</param>
+            <returns>The evaluated double value.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="program"/> is null.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseEvaluation.SimpleDoubleParser">
+            <summary>
+            Simple recursive-descent parser for evaluating numeric expressions.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.SimpleDoubleParser.#ctor(BOOSE.StoredProgram,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseEvaluation.SimpleDoubleParser"/> class.
+            </summary>
+            <param name="program">The stored program containing variables.</param>
+            <param name="s">The expression string.</param>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.SimpleDoubleParser.ParseExpression">
+            <summary>
+            Parses and evaluates an arithmetic expression.
+            </summary>
+            <returns>The evaluated numeric value.</returns>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.Bool(BOOSE.StoredProgram,System.String)">
+            <summary>
+            Evaluates a boolean expression.
+            </summary>
+            <param name="program">The stored program containing variables.</param>
+            <param name="expression">The boolean expression to evaluate.</param>
+            <returns>The evaluated boolean value.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="program"/> is null.
+            </exception>
+        </member>
+        <member name="T:BooseApp.BooseEvaluation.SimpleBoolParser">
+            <summary>
+            Simple recursive-descent parser for evaluating boolean expressions.
+            </summary>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.SimpleBoolParser.#ctor(BOOSE.StoredProgram,System.String)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.BooseEvaluation.SimpleBoolParser"/> class.
+            </summary>
+            <param name="program">The stored program containing variables.</param>
+            <param name="s">The boolean expression string.</param>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.SimpleBoolParser.ParseBool">
+            <summary>
+            Parses and evaluates a boolean expression.
+            </summary>
+            <returns>The evaluated boolean result.</returns>
+        </member>
+        <member name="M:BooseApp.BooseEvaluation.String(BOOSE.StoredProgram,System.String)">
+            <summary>
+            Evaluates an expression and returns its string representation.
+            </summary>
+            <param name="program">The stored program containing variables.</param>
+            <param name="expression">The expression to evaluate.</param>
+            <returns>The evaluated string value.</returns>
+            <exception cref="T:System.ArgumentNullException">
+            Thrown when <paramref name="program"/> is null.
+            </exception>
+        </member>
+        <member name="M:BooseApp.Program.Main">
+            <summary>
+             The main entry point for the application.
+            </summary>
+        </member>
+        <member name="T:BooseApp.Properties.Resources">
+            <summary>
+              A strongly-typed resource class, for looking up localized strings, etc.
+            </summary>
+        </member>
+        <member name="P:BooseApp.Properties.Resources.ResourceManager">
+            <summary>
+              Returns the cached ResourceManager instance used by this class.
+            </summary>
+        </member>
+        <member name="P:BooseApp.Properties.Resources.Culture">
+            <summary>
+              Overrides the current thread's CurrentUICulture property for all
+              resource lookups using this strongly typed resource class.
+            </summary>
+        </member>
+        <member name="T:BooseApp.Screenshots.CommandParser">
+            <summary>
+            Handles the parsing and processing of drawing commands entered by the user.
+            Parsed commands are executed on the provided <see cref="T:BOOSE.ICanvas"/> instance.
+            </summary>
+        </member>
+        <member name="F:BooseApp.Screenshots.CommandParser.mycanvas">
+            <summary>
+            Reference to the canvas where all drawing operations are performed.
+            </summary>
+        </member>
+        <member name="F:BooseApp.Screenshots.CommandParser.myerrorMessageBox">
+            <summary>
+            TextBox used to display error messages generated during command parsing or execution.
+            </summary>
+        </member>
+        <member name="F:BooseApp.Screenshots.CommandParser.Factory">
+            <summary>
+            Factory responsible for creating command objects.
+            </summary>
+        </member>
+        <member name="F:BooseApp.Screenshots.CommandParser.Program">
+            <summary>
+            Stored program used to manage and execute stored commands.
+            </summary>
+        </member>
+        <member name="M:BooseApp.Screenshots.CommandParser.#ctor(BOOSE.ICanvas,System.Windows.Forms.TextBox,BOOSE.CommandFactory,BOOSE.StoredProgram)">
+            <summary>
+            Initializes a new instance of the <see cref="T:BooseApp.Screenshots.CommandParser"/> class.
+            </summary>
+            <param name="canvas">
+            The canvas object where drawing operations will be executed.
+            </param>
+            <param name="errorMessageBox">
+            The TextBox used to display parsing and runtime error messages.
+            </param>
+            <param name="factory">
+            The command factory used to create command instances.
+            </param>
+            <param name="program">
+            The stored program object used for managing stored or multi-line commands.
+            </param>
+        </member>
+        <member name="M:BooseApp.Screenshots.CommandParser.ProcessCommand(System.String)">
+            <summary>
+            Parses and executes a single drawing command entered by the user.
+            </summary>
+            <param name="command">
+            The raw command string entered by the user.
+            </param>
+            <remarks>
+            This method supports commands such as moveto, drawto, pen, circle, rect,
+            tri, fill, clear, reset, and write. Any invalid syntax or unknown commands
+            will result in an error message being displayed.
+            </remarks>
+            <exception cref="T:System.Exception">
+            Thrown when an invalid command name or incorrect arguments are provided.
+            </exception>
+        </member>
+        <member name="T:BooseApp.ApplicationConfiguration">
+            <summary>
+             Bootstrap the application configuration.
+            </summary>
+        </member>
+        <member name="M:BooseApp.ApplicationConfiguration.Initialize">
+            <summary>
+             Bootstrap the application as follows:
+             <code>
+             global::System.Windows.Forms.Application.EnableVisualStyles();
+             global::System.Windows.Forms.Application.SetCompatibleTextRenderingDefault(false);
+             global::System.Windows.Forms.Application.SetHighDpiMode(HighDpiMode.SystemAware);
+            </code>
+            </summary>
+        </member>
+    </members>
+</doc>

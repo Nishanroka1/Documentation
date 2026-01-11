@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BooseApp XML Documentation</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background: #f6f7f9; color: #111; }
+    header { padding: 18px 16px; background: white; border-bottom: 1px solid #e6e8ee; position: sticky; top: 0; z-index: 10; }
+    h1 { margin: 0 0 10px; font-size: 18px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    input[type="search"] {
+      width: min(720px, 100%);
+      padding: 10px 12px;
+      border: 1px solid #d7dbe6;
+      border-radius: 10px;
+      background: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    main { padding: 14px 16px 40px; max-width: 1100px; margin: 0 auto; }
+    .meta { font-size: 12px; color: #555; }
+    .card {
+      background: white;
+      border: 1px solid #e6e8ee;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+    }
+    details { border-radius: 12px; }
+    summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      padding: 8px 6px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .badge {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #d7dbe6;
+      background: #fafbff;
+      color: #333;
+      white-space: nowrap;
+    }
+    .member {
+      padding: 10px 10px;
+      border-top: 1px solid #eef0f6;
+    }
+    .sig { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: #111; }
+    .kind { font-size: 12px; color: #555; margin-top: 2px; }
+    .summaryText { margin-top: 8px; color: #222; line-height: 1.35; }
+    .kv { margin-top: 8px; font-size: 13px; color: #333; }
+    .kv b { color: #111; }
+    .muted { color: #666; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>BooseApp XML Documentation</h1>
+  <div class="row">
+    <input id="q" type="search" placeholder="Search types, members, summaries (e.g. BooseAppFor, Compile, CanvasException)..." />
+    <span id="status" class="meta">Loading…</span>
+  </div>
+</header>
+
+<main id="app">
+  <div class="card">
+    <div class="meta">
+      This page reads <b>BooseApp.xml</b> and renders it. Ensure <b>BooseApp.xml</b> is in the same folder as this page.
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const XML_PATH = "BooseApp.xml"; // change if your file name differs
+  const app = document.getElementById("app");
+  const q = document.getElementById("q");
+  const status = document.getElementById("status");
+
+  function textOf(node, selector) {
+    const el = node.querySelector(selector);
+    return el ? el.textContent.trim().replace(/\s+/g, " ") : "";
+  }
+
+  function kindFromMemberName(memberName) {
+    // Member name examples:
+    // T:Namespace.Type
+    // M:Namespace.Type.Method(System.Int32)
+    // P:Namespace.Type.Property
+    // F:Namespace.Type.field
+    if (!memberName || memberName.length < 2) return "Member";
+    const prefix = memberName.slice(0, 2);
+    switch (prefix) {
+      case "T:": return "Type";
+      case "M:": return "Method";
+      case "P:": return "Property";
+      case "F:": return "Field";
+      case "E:": return "Event";
+      default: return "Member";
+    }
+  }
+
+  function normalizeSig(memberName) {
+    // Make signature more readable by removing the "T:"/"M:" etc.
+    return memberName.replace(/^[A-Z]:/, "");
+  }
+
+  function groupByType(members) {
+    // Types defined by T: entries
+    const types = new Map();
+    const typeSummaries = new Map();
+
+    for (const m of members) {
+      const name = m.getAttribute("name") || "";
+      if (name.startsWith("T:")) {
+        types.set(name.slice(2), []);
+        typeSummaries.set(name.slice(2), textOf(m, "summary"));
+      }
+    }
+
+    // Put non-type members under the type they belong to (Namespace.Type.*)
+    for (const m of members) {
+      const name = m.getAttribute("name") || "";
+      if (name.startsWith("T:")) continue;
+
+      const sig = normalizeSig(name);
+      // Type name is up to last dot before member token (or before method name)
+      // Example: BooseApp.BooseAppFor.Compile -> type = BooseApp.BooseAppFor
+      // Example: BooseApp.BooseAppFor.#ctor -> type = BooseApp.BooseAppFor
+      const lastDot = sig.lastIndexOf(".");
+      const typeName = lastDot > 0 ? sig.slice(0, lastDot) : "(Global)";
+
+      if (!types.has(typeName)) types.set(typeName, []);
+      types.get(typeName).push(m);
+    }
+
+    return { types, typeSummaries };
+  }
+
+  function render({ assemblyName, types, typeSummaries }) {
+    app.innerHTML = "";
+
+    const top = document.createElement("div");
+    top.className = "card";
+    top.innerHTML = `
+      <div class="meta">
+        Assembly: <b>${assemblyName || "Unknown"}</b> · Types: <b>${types.size}</b>
+      </div>
+    `;
+    app.appendChild(top);
+
+    // Render each type card
+    const sortedTypes = [...types.keys()].sort((a,b) => a.localeCompare(b));
+
+    for (const typeName of sortedTypes) {
+      const members = types.get(typeName) || [];
+      members.sort((a,b) => {
+        const an = a.getAttribute("name") || "";
+        const bn = b.getAttribute("name") || "";
+        return an.localeCompare(bn);
+      });
+
+      const typeCard = document.createElement("div");
+      typeCard.className = "card";
+
+      const typeSummary = typeSummaries.get(typeName) || "";
+      const count = members.length;
+
+      const details = document.createElement("details");
+      details.open = false;
+
+      const summary = document.createElement("summary");
+      summary.innerHTML = `
+        <span>${typeName}</span>
+        <span class="badge">${count} member${count === 1 ? "" : "s"}</span>
+      `;
+      details.appendChild(summary);
+
+      if (typeSummary) {
+        const p = document.createElement("div");
+        p.className = "member";
+        p.innerHTML = `<div class="summaryText"><b>Type summary:</b> ${typeSummary}</div>`;
+        details.appendChild(p);
+      }
+
+      for (const m of members) {
+        const rawName = m.getAttribute("name") || "";
+        const kind = kindFromMemberName(rawName);
+        const sig = normalizeSig(rawName);
+        const sum = textOf(m, "summary");
+        const remarks = textOf(m, "remarks");
+        const returns = textOf(m, "returns");
+
+        // params + exceptions
+        const params = [...m.querySelectorAll("param")].map(p => ({
+          name: p.getAttribute("name") || "",
+          text: (p.textContent || "").trim().replace(/\s+/g, " ")
+        }));
+        const exceptions = [...m.querySelectorAll("exception")].map(e => ({
+          cref: e.getAttribute("cref") || "",
+          text: (e.textContent || "").trim().replace(/\s+/g, " ")
+        }));
+
+        const block = document.createElement("div");
+        block.className = "member";
+        block.dataset.search = (typeName + " " + sig + " " + kind + " " + sum + " " + remarks).toLowerCase();
+
+        const paramHtml = params.length
+          ? `<div class="kv"><b>Parameters</b><ul>${params.map(p => `<li><span class="sig">${p.name}</span>: <span class="muted">${p.text || ""}</span></li>`).join("")}</ul></div>`
+          : "";
+
+        const exceptionHtml = exceptions.length
+          ? `<div class="kv"><b>Exceptions</b><ul>${exceptions.map(e => `<li><span class="sig">${e.cref}</span>${e.text ? `: <span class="muted">${e.text}</span>` : ""}</li>`).join("")}</ul></div>`
+          : "";
+
+        const returnsHtml = returns ? `<div class="kv"><b>Returns</b> <span class="muted">${returns}</span></div>` : "";
+        const remarksHtml = remarks ? `<div class="kv"><b>Remarks</b> <span class="muted">${remarks}</span></div>` : "";
+
+        block.innerHTML = `
+          <div class="sig">${sig}</div>
+          <div class="kind">${kind}</div>
+          ${sum ? `<div class="summaryText">${sum}</div>` : `<div class="summaryText muted">No summary.</div>`}
+          ${paramHtml}
+          ${returnsHtml}
+          ${remarksHtml}
+          ${exceptionHtml}
+        `;
+        details.appendChild(block);
+      }
+
+      typeCard.appendChild(details);
+      app.appendChild(typeCard);
+    }
+  }
+
+  function applyFilter(term) {
+    const t = term.trim().toLowerCase();
+    const cards = [...app.querySelectorAll(".card details")];
+
+    for (const d of cards) {
+      const members = [...d.querySelectorAll(".member")];
+      let anyVisible = false;
+
+      for (const m of members) {
+        // Type summary block has no dataset.search; keep it if something matches
+        const hay = (m.dataset.search || "").toLowerCase();
+        const show = !t || hay.includes(t);
+        // If it's a type-summary block (no dataset.search), keep it visible if any matches or no filter
+        if (!m.dataset.search) {
+          m.style.display = "";
+        } else {
+          m.style.display = show ? "" : "none";
+          if (show) anyVisible = true;
+        }
+      }
+
+      // If filter is active, auto-open types that have matches; hide cards with no matches
+      const typeHasMatch = !t ? true : anyVisible;
+      d.closest(".card").style.display = typeHasMatch ? "" : "none";
+      if (t) d.open = anyVisible;
+    }
+  }
+
+  async function init() {
+    try {
+      status.textContent = `Loading ${XML_PATH}…`;
+      const res = await fetch(XML_PATH, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Failed to fetch ${XML_PATH} (HTTP ${res.status})`);
+      const xmlText = await res.text();
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, "application/xml");
+      const parseError = doc.querySelector("parsererror");
+      if (parseError) throw new Error("XML parse error. Ensure the XML file is valid.");
+
+      const assemblyName = textOf(doc, "assembly > name");
+      const members = [...doc.querySelectorAll("members > member")];
+      const grouped = groupByType(members);
+
+      render({ assemblyName, ...grouped });
+      status.textContent = `Loaded: ${assemblyName || "Unknown assembly"} · ${grouped.types.size} types`;
+
+      q.addEventListener("input", () => applyFilter(q.value));
+      applyFilter("");
+    } catch (e) {
+      status.textContent = "Error";
+      const err = document.createElement("div");
+      err.className = "card";
+      err.innerHTML = `<div class="error"><b>Failed to load documentation:</b> ${String(e.message || e)}</div>
+                       <div class="meta">Check that <b>${XML_PATH}</b> is in the same folder and GitHub Pages is serving it.</div>`;
+      app.appendChild(err);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
